@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.16">
-	<ExternalDataProcessor uuid="8b77e4ce-d3c1-4e07-998c-fffb13d7d37f">
+	<ExternalDataProcessor uuid="01d40f92-d7de-42bd-b151-73741441e9c9">
 		<InternalInfo>
-			<xr:ContainedObject><xr:ClassId>c3831ec8-d8d5-4f93-8a22-f9bfae07327f</xr:ClassId><xr:ObjectId>1a3d10d9-1936-434a-b675-36b5dd169981</xr:ObjectId></xr:ContainedObject>
-			<xr:GeneratedType name="ExternalDataProcessorObject.ЗагрузкаУПД" category="Object"><xr:TypeId>5ff2b125-9a69-4dfe-a3cb-45ce55e77147</xr:TypeId><xr:ValueId>9ee03434-ab86-46ae-974f-b453084e04de</xr:ValueId></xr:GeneratedType>
+			<xr:ContainedObject><xr:ClassId>c3831ec8-d8d5-4f93-8a22-f9bfae07327f</xr:ClassId><xr:ObjectId>09e23abf-f326-4c29-a9b4-00a131d82788</xr:ObjectId></xr:ContainedObject>
+			<xr:GeneratedType name="ExternalDataProcessorObject.ЗагрузкаУПД" category="Object"><xr:TypeId>5c9c0edb-06cc-4e14-8c5e-2e4615b51b36</xr:TypeId><xr:ValueId>d891b7d5-f7fe-4280-8d9e-df0306a9de4a</xr:ValueId></xr:GeneratedType>
 		</InternalInfo>
 		<Properties>
 			<Name>ЗагрузкаУПД</Name>
