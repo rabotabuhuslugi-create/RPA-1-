@@ -65,16 +65,22 @@ class OneC:
             rows = sorted(rows, key=lambda r: r.get("КПП") != kpp)
         return rows[0] if rows else None
 
-    def find_contract(self, counterparty_key: str) -> dict | None:
-        """Первый действующий договор контрагента; поле владельца зависит от конфигурации."""
+    def find_contract(self, counterparty_key: str, number: str | None = None) -> dict | None:
+        """Договор контрагента (по номеру из УПД, если он есть, иначе первый действующий);
+        поле владельца зависит от конфигурации."""
         fields = [self.c.get("contract_owner_field"), "Контрагент_Key", "Owner_Key"]
         for field in dict.fromkeys(f for f in fields if f):
             for extra in (" and DeletionMark eq false", ""):
                 try:
-                    rows = self._get(self.c["contract_entity"], f"{field} eq guid'{counterparty_key}'{extra}")
+                    rows = self._get(self.c["contract_entity"], f"{field} eq guid'{counterparty_key}'{extra}",
+                                     top=50 if number else 1)
                 except RuntimeError as e:
                     log.warning("Поиск договора по %s%s не удался: %s", field, extra, e)
                     continue
+                if number:
+                    n = number.strip().lower()
+                    hit = [r for r in rows if n in (str(r.get("Номер", "")) + " " + str(r.get("Description", ""))).lower()]
+                    rows = hit or rows
                 return rows[0] if rows else None
         return None
 
@@ -96,7 +102,7 @@ class OneC:
         }
         if cp.get("Партнер_Key"):
             body["Партнер_Key"] = cp["Партнер_Key"]
-        contract = self.find_contract(cp["Ref_Key"])
+        contract = self.find_contract(cp["Ref_Key"], d.contract_number)
         if contract:
             body["Договор_Key"] = contract["Ref_Key"]
             cur = contract.get("ВалютаВзаиморасчетов_Key") or contract.get("Валюта_Key")

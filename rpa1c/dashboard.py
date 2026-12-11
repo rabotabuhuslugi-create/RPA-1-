@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlparse
 from .ocr import IMAGE_EXT
 from .state import State
 
-ALLOWED = IMAGE_EXT | {".pdf"}
+ALLOWED = IMAGE_EXT | {".pdf", ".xml"}
 MAX_UPLOAD = 50 * 1024 * 1024
 HTML = Path(__file__).parent / "web" / "index.html"
 
@@ -106,7 +106,7 @@ def make_handler(cfg: dict, st: State):
             ext = Path(name).suffix.lower()
             n = int(self.headers.get("Content-Length", 0))
             if not name or ext not in ALLOWED:
-                return self._json({"ok": False, "error": "допустимы PDF, JPG, PNG, TIF"}, 400)
+                return self._json({"ok": False, "error": "допустимы PDF, XML (УПД), JPG, PNG, TIF"}, 400)
             if n <= 0 or n > MAX_UPLOAD:
                 return self._json({"ok": False, "error": "размер файла > 50 МБ или пустой"}, 400)
             inbox = Path(cfg["folders"]["inbox"])

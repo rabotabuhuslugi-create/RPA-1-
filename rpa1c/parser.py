@@ -19,6 +19,12 @@ class DocData:
     total: Decimal | None = None
     vat: Decimal | None = None
     org_inns: list[str] = field(default_factory=list)
+    # заполняется только при загрузке из XML (УПД/счет-фактура ФНС)
+    counterparty_name: str | None = None
+    buyer_inn: str | None = None
+    contract_number: str | None = None
+    contract_date: date | None = None
+    items: list[dict] = field(default_factory=list)
 
     def found(self) -> int:
         return sum(x is not None for x in (self.number, self.doc_date, self.inn, self.total))

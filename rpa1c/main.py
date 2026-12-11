@@ -11,21 +11,29 @@ from . import config as cfgmod
 from .ocr import IMAGE_EXT, scan_to_text
 from .onec import OneC
 from .parser import parse
+from .xml_upd import parse_upd_xml
 from .state import State
 
 log = logging.getLogger("rpa1c")
 
 
 def process(path: Path, cfg: dict, onec: OneC | None, dry_run: bool, st: State, rec: dict) -> None:
-    st.set_status(current=path.name, stage="Распознавание (OCR)")
+    st.set_status(current=path.name)
     log.info("Начало: %s", path.name)
-    text = scan_to_text(path, cfg["ocr"])
-    dbg = Path(cfg["folders"].get("debug", "./debug"))
-    dbg.mkdir(parents=True, exist_ok=True)
-    (dbg / f"{path.name}.txt").write_text(text, encoding="utf-8")
-
-    st.set_status(stage="Разбор реквизитов")
-    data = parse(text, cfg["onec"].get("own_inn"), filename=path.stem)
+    if path.suffix.lower() == ".xml":  # электронный УПД/счет-фактура: OCR не нужен
+        st.set_status(stage="Разбор XML")
+        data = parse_upd_xml(path, cfg["onec"].get("own_inn"))
+        own = cfg["onec"].get("own_inn")
+        if own and data.buyer_inn != own:
+            log.warning("%s: покупатель по XML (%s) не совпадает с own_inn (%s)", path.name, data.buyer_inn, own)
+    else:
+        st.set_status(stage="Распознавание (OCR)")
+        text = scan_to_text(path, cfg["ocr"])
+        dbg = Path(cfg["folders"].get("debug", "./debug"))
+        dbg.mkdir(parents=True, exist_ok=True)
+        (dbg / f"{path.name}.txt").write_text(text, encoding="utf-8")
+        st.set_status(stage="Разбор реквизитов")
+        data = parse(text, cfg["onec"].get("own_inn"), filename=path.stem)
     rec.update(
         number=data.number, date=data.doc_date.isoformat() if data.doc_date else None,
         inn=data.inn, total=float(data.total) if data.total is not None else None,
@@ -54,7 +62,7 @@ def run_once(cfg: dict, dry_run: bool, st: State) -> int:
     inbox = Path(cfg["folders"]["inbox"])
     n = 0
     for f in sorted(inbox.iterdir()):
-        if f.suffix.lower() not in IMAGE_EXT | {".pdf"}:
+        if f.suffix.lower() not in IMAGE_EXT | {".pdf", ".xml"}:
             continue
         if st.paused():
             break
