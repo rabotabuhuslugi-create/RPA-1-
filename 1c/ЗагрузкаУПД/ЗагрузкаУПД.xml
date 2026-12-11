@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.16">
+	<ExternalDataProcessor uuid="8b77e4ce-d3c1-4e07-998c-fffb13d7d37f">
+		<InternalInfo>
+			<xr:ContainedObject><xr:ClassId>c3831ec8-d8d5-4f93-8a22-f9bfae07327f</xr:ClassId><xr:ObjectId>1a3d10d9-1936-434a-b675-36b5dd169981</xr:ObjectId></xr:ContainedObject>
+			<xr:GeneratedType name="ExternalDataProcessorObject.ЗагрузкаУПД" category="Object"><xr:TypeId>5ff2b125-9a69-4dfe-a3cb-45ce55e77147</xr:TypeId><xr:ValueId>9ee03434-ab86-46ae-974f-b453084e04de</xr:ValueId></xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>ЗагрузкаУПД</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Загрузка УПД (XML) в Приобретение услуг и прочих активов</v8:content></v8:item></Synonym>
+			<Comment/>
+			<DefaultForm>ExternalDataProcessor.ЗагрузкаУПД.Form.Форма</DefaultForm>
+			<AuxiliaryForm/>
+		</Properties>
+		<ChildObjects>
+			<Form>Форма</Form>
+		</ChildObjects>
+	</ExternalDataProcessor>
+</MetaDataObject>
