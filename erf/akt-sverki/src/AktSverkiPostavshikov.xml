@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.7">
+	<ExternalReport uuid="f6ba9c4a-fc4f-48e3-a5bc-3df64f4cf8ee">
+		<InternalInfo>
+			<xr:ContainedObject>
+				<xr:ClassId>e41aff26-25cf-4bb6-b6c1-3f478a75f374</xr:ClassId>
+				<xr:ObjectId>ed986aec-fd88-45de-9075-50452ca4f261</xr:ObjectId>
+			</xr:ContainedObject>
+			<xr:GeneratedType name="ExternalReportObject.AktSverkiPostavshikov" category="Object">
+				<xr:TypeId>bbec7746-b532-4a0c-bb2d-9a7ca96d1369</xr:TypeId>
+				<xr:ValueId>581b1ef2-eabd-446c-ad1f-e52e048d865d</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>AktSverkiPostavshikov</Name>
+			<Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Поставщики и акты сверки</v8:content></v8:item></Synonym>
+			<Comment/>
+			<DefaultForm/>
+			<AuxiliaryForm/>
+			<MainDataCompositionSchema>ExternalReport.AktSverkiPostavshikov.Template.MainSchema</MainDataCompositionSchema>
+			<DefaultSettingsForm/>
+			<AuxiliarySettingsForm/>
+			<DefaultVariantForm/>
+			<VariantsStorage/>
+			<SettingsStorage/>
+		</Properties>
+		<ChildObjects>
+			<Template>MainSchema</Template>
+		</ChildObjects>
+	</ExternalReport>
+</MetaDataObject>

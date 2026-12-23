@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+    Поставщики.Организация КАК Организация,
+    Поставщики.Контрагент КАК Поставщик,
+    Поставщики.ПоследнееПоступление КАК ПоследнееПоступление,
+    ВЫБОР
+        КОГДА Акты.Контрагент ЕСТЬ NULL
+            ТОГДА "Нет"
+        ИНАЧЕ "Есть"
+    КОНЕЦ КАК АктСверки,
+    ЕСТЬNULL(Акты.КоличествоАктов, 0) КАК КоличествоАктов,
+    Акты.СверенПо КАК СверенПо
+ИЗ
+    (ВЫБРАТЬ
+        Приобретение.Организация КАК Организация,
+        Приобретение.Контрагент КАК Контрагент,
+        МАКСИМУМ(Приобретение.Дата) КАК ПоследнееПоступление
+    ИЗ
+        Документ.ПриобретениеТоваровУслуг КАК Приобретение
+    ГДЕ
+        Приобретение.Проведен
+        И (&amp;Организация = ЗНАЧЕНИЕ(Справочник.Организации.ПустаяСсылка)
+            ИЛИ Приобретение.Организация = &amp;Организация)
+        И (&amp;Контрагент = ЗНАЧЕНИЕ(Справочник.Контрагенты.ПустаяСсылка)
+            ИЛИ Приобретение.Контрагент = &amp;Контрагент)
+        И (&amp;НачалоПериода = ДАТАВРЕМЯ(1, 1, 1)
+            ИЛИ Приобретение.Дата &gt;= &amp;НачалоПериода)
+        И (&amp;КонецПериода = ДАТАВРЕМЯ(1, 1, 1)
+            ИЛИ Приобретение.Дата &lt;= КОНЕЦПЕРИОДА(&amp;КонецПериода, ДЕНЬ))
+    СГРУППИРОВАТЬ ПО
+        Приобретение.Организация,
+        Приобретение.Контрагент) КАК Поставщики
+        ЛЕВОЕ СОЕДИНЕНИЕ
+            (ВЫБРАТЬ
+                Сверка.Организация КАК Организация,
+                Сверка.Контрагент КАК Контрагент,
+                КОЛИЧЕСТВО(Сверка.Ссылка) КАК КоличествоАктов,
+                МАКСИМУМ(Сверка.КонецПериода) КАК СверенПо
+            ИЗ
+                Документ.СверкаВзаиморасчетов2_5_11 КАК Сверка
+            ГДЕ
+                НЕ Сверка.ПометкаУдаления
+                И (&amp;НачалоПериода = ДАТАВРЕМЯ(1, 1, 1)
+                    ИЛИ Сверка.КонецПериода &gt;= &amp;НачалоПериода)
+                И (&amp;КонецПериода = ДАТАВРЕМЯ(1, 1, 1)
+                    ИЛИ Сверка.НачалоПериода &lt;= КОНЕЦПЕРИОДА(&amp;КонецПериода, ДЕНЬ))
+            СГРУППИРОВАТЬ ПО
+                Сверка.Организация,
+                Сверка.Контрагент) КАК Акты
+        ПО Поставщики.Организация = Акты.Организация
+            И Поставщики.Контрагент = Акты.Контрагент</query>
+	</dataSet>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Организация</v8:content></v8:item></title>
+		<valueType><v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type></valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Контрагент</name>
+		<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Контрагент</v8:content></v8:item></title>
+		<valueType><v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type></valueType>
+		<value xsi:type="dcscor:DesignTimeValue">Справочник.Контрагенты.ПустаяСсылка</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>НачалоПериода</name>
+		<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Начало периода</v8:content></v8:item></title>
+		<valueType><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>КонецПериода</name>
+		<title xsi:type="v8:LocalStringType"><v8:item><v8:lang>ru</v8:lang><v8:content>Конец периода</v8:content></v8:item></title>
+		<valueType><v8:Type>xs:dateTime</v8:Type><v8:DateQualifiers><v8:DateFractions>Date</v8:DateFractions></v8:DateQualifiers></valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Поставщики и акты сверки</dcsset:presentation>
+		<dcsset:settings>
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Организация</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Поставщик</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ПоследнееПоступление</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>АктСверки</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>КоличествоАктов</dcsset:field></dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>СверенПо</dcsset:field></dcsset:item>
+			</dcsset:selection>
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField"><dcsset:field>Организация</dcsset:field><dcsset:orderType>Asc</dcsset:orderType></dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField"><dcsset:field>АктСверки</dcsset:field><dcsset:orderType>Desc</dcsset:orderType></dcsset:item>
+				<dcsset:item xsi:type="dcsset:OrderItemField"><dcsset:field>Поставщик</dcsset:field><dcsset:orderType>Asc</dcsset:orderType></dcsset:item>
+			</dcsset:order>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.Организации.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>fdfea2ff-b29c-4c9c-b9c6-67246a0eac8a</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>Контрагент</dcscor:parameter>
+					<dcscor:value xsi:type="dcscor:DesignTimeValue">Справочник.Контрагенты.ПустаяСсылка</dcscor:value>
+					<dcsset:userSettingID>c541cee1-dfa7-4f22-b232-14e0ced44c6a</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>НачалоПериода</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>280c4a62-e421-4262-8249-badbeeb9329c</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>КонецПериода</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>e6faef45-9d97-4226-8514-29bd4c376156</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:order><dcsset:item xsi:type="dcsset:OrderItemAuto"/></dcsset:order>
+				<dcsset:selection><dcsset:item xsi:type="dcsset:SelectedItemAuto"/></dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
