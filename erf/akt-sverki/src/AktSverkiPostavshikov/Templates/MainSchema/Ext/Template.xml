@@ -12,7 +12,10 @@
     Поставщики.Контрагент КАК Контрагент,
     Акты.ДатаСверки КАК ДатаСверки,
     Акты.НачалоСверки КАК НачалоСверки,
-    Акты.КонецСверки КАК КонецСверки
+    Акты.КонецСверки КАК КонецСверки,
+    Акты.Статус КАК Статус,
+    Акты.Пользователь КАК Пользователь,
+    Акты.Комментарий КАК Комментарий
 ИЗ
     (ВЫБРАТЬ РАЗЛИЧНЫЕ
         Приобретение.Организация КАК Организация,
@@ -36,7 +39,10 @@
                 Сверка.Контрагент КАК Контрагент,
                 Сверка.Дата КАК ДатаСверки,
                 Сверка.НачалоПериода КАК НачалоСверки,
-                Сверка.КонецПериода КАК КонецСверки
+                Сверка.КонецПериода КАК КонецСверки,
+                Сверка.Статус КАК Статус,
+                Сверка.Ответственный КАК Пользователь,
+                Сверка.Комментарий КАК Комментарий
             ИЗ
                 Документ.СверкаВзаиморасчетов2_5_11 КАК Сверка
             ГДЕ
@@ -90,7 +96,7 @@
 		<dcsset:name>Основной</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Поставщики и акты сверки</dcsset:presentation>
 		<dcsset:settings>
-			<dcsset:selection><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Организация</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Контрагент</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ДатаСверки</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ПериодСверки</dcsset:field></dcsset:item></dcsset:selection>
+			<dcsset:selection><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Организация</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Контрагент</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ДатаСверки</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>ПериодСверки</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Статус</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Пользователь</dcsset:field></dcsset:item><dcsset:item xsi:type="dcsset:SelectedItemField"><dcsset:field>Комментарий</dcsset:field></dcsset:item></dcsset:selection>
 			<dcsset:order><dcsset:item xsi:type="dcsset:OrderItemField"><dcsset:field>Организация</dcsset:field><dcsset:orderType>Asc</dcsset:orderType></dcsset:item><dcsset:item xsi:type="dcsset:OrderItemField"><dcsset:field>Контрагент</dcsset:field><dcsset:orderType>Asc</dcsset:orderType></dcsset:item><dcsset:item xsi:type="dcsset:OrderItemField"><dcsset:field>ДатаСверки</dcsset:field><dcsset:orderType>Asc</dcsset:orderType></dcsset:item></dcsset:order>
 			<dcsset:dataParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
